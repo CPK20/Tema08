@@ -1,6 +1,6 @@
 # Tarea 8 · Formulario de inscripción
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+**Autor:** Carlos Posadas Kalman · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
 > **Plantilla de la tarea 8.** Cómo usarla:
 >
@@ -17,37 +17,38 @@
 
 ### a) La página recién cargada
 
-<img src="capturas/a-pagina.png" alt="El formulario vacío con mi nombre en la navbar" width="600">
+<img src="capturas/a-pagina.png" alt="Formulario vacío" width="600">
 
-[Tu nombre y el formulario completo, con sus dos fieldset.]
+En esta captura se muestra el formulario inicial con mi nombre en la barra de navegación, los dos fieldset y la tarjeta lateral del resumen.
 
 ### b) Ejercicio 2: el mensaje del navegador
 
-<img src="capturas/b-ej2-navegador.png" alt="El mensaje del navegador sobre un campo" width="600">
+<img src="capturas/b-ej2-navegador.png" alt="Validación HTML5" width="600">
 
-[Qué campo falla y qué dice el navegador. Qué pasó al quitar un required desde F12 y por qué hay que validar también en el servidor.]
+Al intentar enviar el formulario vacío, el navegador muestra el mensaje «Completa este campo». Al eliminar el atributo required desde el inspector, pude enviar el nombre vacío. Esto demuestra que también es necesario validar los datos en el servidor.
 
 ### c) Ejercicio 3: lo que llega por GET
 
-<img src="capturas/c-ej3-recibido.png" alt="recibido.html con los datos en la URL y en una tabla" width="600">
+<img src="capturas/c-ej3-recibido.png" alt="Datos recibidos mediante GET" width="600">
 
-[Con la barra de direcciones a la vista. Qué viaja en la URL, qué campo no llega y por qué nunca mandarías una contraseña por GET.]
+Los datos se envían mediante GET y aparecen en la URL. Utilizo URLSearchParams para mostrarlos en una tabla. El segundo correo no aparece porque no tiene name. No enviaría contraseñas mediante GET porque quedarían visibles en la URL y en el historial.
 
 ### d) Ejercicio 4: los errores, junto a cada campo
 
-![Los errores debajo de cada campo](capturas/d-ej4-errores.png)
+<img src="capturas/d-ej4-errores.png" alt="Validación con JavaScript" width="600">
 
-[Al menos cuatro errores distintos y de dónde sale cada mensaje.]
+Los errores aparecen debajo de los campos mediante Bootstrap. Utilizo validity para distinguir los campos vacíos, los formatos incorrectos, las longitudes insuficientes y los valores que incumplen los límites o patrones.
 
 ### e) Ejercicios 5 y 6: eventos y resumen
 
-<img src="capturas/e-ej5-ej6.png" alt="El contador, el nivel, los correos que no coinciden y el resumen" width="600">
+<img src="capturas/e-ej5-ej6.png" alt="Eventos y resumen del formulario" width="600">
 
-[El contador y el nivel después de escribir, el error de los correos y el resumen de FormData.]
+El contador de caracteres y el nivel de JavaScript se actualizan mediante el evento input. También se comprueba que los correos coincidan y se muestran los datos del formulario mediante FormData.
+
 
 ## Reflexión
 
-[De 5 a 8 líneas: ¿qué ganas validando con JavaScript en vez de dejarlo al navegador? ¿Por qué ni una ni otra bastan sin validar también en el servidor? ¿Qué pasa con `this` si el manejador del submit es una flecha?]
+La validación con JavaScript permite personalizar los mensajes de error. También permite mostrar varios errores a la vez, los eventos permiten comprobar los campos mientras el usuario escribe. Sin embargo, la validación del cliente puede manipularse desde el navegador. por eso es necesario volver a validar los datos en el servidor.
 
 ## Fuentes
 
