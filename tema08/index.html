@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Cambia [Tu nombre] por tu nombre -->
-  <title>Inscripción · [Tu nombre]</title>
+  <title>Inscripción · Carlos</title>
 
   <!-- CSS de Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -31,7 +31,7 @@
   <!-- NAVBAR con tu nombre -->
   <nav class="navbar bg-primary" data-bs-theme="dark">
     <div class="container">
-      <span class="navbar-brand"><i class="bi bi-person-circle"></i> [Tu nombre y apellidos]</span>
+      <span class="navbar-brand"><i class="bi bi-person-circle"></i> Carlos Posadas Kalman</span>
       <span class="navbar-text">Tarea 8 · DWEC</span>
     </div>
   </nav>
@@ -65,31 +65,196 @@
                   <div class="invalid-feedback"></div>
                 </div>
 
-                <!-- TODO: correo (email), «Repite el correo» (email2, SIN name), teléfono (telefono)
-                           y fecha de nacimiento (nacimiento). Dos por fila con la rejilla de Bootstrap. -->
+                
+                <div class="row">
+
+                  <div class="col-md-6 mb-3">
+
+                    <label for="email" class="form-label">Correo electrónico *</label>
+                    <input type="email" id="email" name="email" class="form-control" autocomplete="email" required>
+
+                    <div class="invalid-feedback"></div>
+
+                  </div>
+
+
+                  <div class="col-md-6 mb-3">
+
+                    <label for="email2" class="form-label">Repite el correo *</label>
+                    <input type="email" id="email2" class="form-control" autocomplete="email" required>
+
+                    <div class="invalid-feedback"></div>
+
+                  </div>
+
+                </div>
+
+
+                <div class="row">
+
+                  <div class="col-md-6 mb-3">
+
+                    <label for="telefono" class="form-label">Teléfono (opcional)</label>
+                    <input type="tel" id="telefono" name="telefono" class="form-control" autocomplete="tel" pattern="[0-9]{9}" title="Introduce un teléfono de nueve cifras.">
+
+                    <div class="invalid-feedback"></div>
+
+                  </div>
+
+                  <div class="col-md-6 mb-3">
+
+                    <label for="nacimiento" class="form-label">Fecha de nacimiento *</label>
+                    <input type="date" id="nacimiento" name="nacimiento" class="form-control" autocomplete="bday" required min="1940-01-01" max="2010-12-31" title="Introduce una fecha entre el 01/01/1940 y el 31/12/2010.">
+
+                    <div class="invalid-feedback"></div>
+
+                  </div>
+
+                </div>
 
               </fieldset>
 
-              <!-- TODO: un segundo <fieldset> «Tu inscripción» con la modalidad (select), el taller (tres radio
-                         con el mismo name), el nivel de JavaScript (range con su <output>), los comentarios
-                         (textarea con su contador) y la casilla de las condiciones. -->
 
-              <!-- TODO: los botones «Enviar inscripción» (submit) y «Borrar» (reset). -->
+
+              <fieldset class="mb-4">
+
+                <legend class="fs-5 border-bottom pb-1">Tu inscripción</legend>
+
+                <div class="mb-3">
+
+                  <label for="modalidad" class="form-label">Modalidad *</label>
+                  <select id="modalidad" name="modalidad" class="form-select" required>
+                    <option value="">Selecciona una modalidad</option>
+                    <option value="presencial">Presencial, en el salón de actos</option>
+                    <option value="online">Online</option>
+                  </select>
+
+                  <div class="invalid-feedback"></div>
+
+                </div>
+
+                <div class="mb-3">
+
+                  <label class="form-label">Taller de la tarde *</label>
+
+                  <div class="form-check">
+
+                    <input type="radio" id="tallerHtml" name="taller" value="html" class="form-check-input" required>
+
+                    <label for="tallerHtml" class="form-check-label">HTML accesible</label>
+
+                  </div>
+
+                  <div class="form-check">
+
+                    <input type="radio" id="tallerJavaScript" name="taller" value="javascript" class="form-check-input" required>
+
+                    <label for="tallerJavaScript" class="form-check-label">JavaScript moderno</label>
+
+                  </div>
+
+                  <div class="form-check">
+
+                   <input type="radio" id="tallerBootstrap" name="taller" value="bootstrap" class="form-check-input" required>
+
+                    <label for="tallerBootstrap" class="form-check-label">Bootstrap a fondo</label>
+
+                  </div>
+
+                  <div class="invalid-feedback"></div>
+
+                </div>
+
+                <div class="mb-3">
+
+                  <label for="nivel" class="form-label">
+                    Tu nivel de JavaScript: <output id="valorNivel" for="nivel">5</output> de 10
+                  </label>
+                  <input type="range" id="nivel" name="nivel" class="form-range" min="1" max="10" value="5" title="Selecciona un nivel del 1 al 10.">
+
+                  <div class="invalid-feedback"></div>
+
+                </div>
+
+                <div class="mb-3">
+
+                  <label for="comentarios" class="form-label">¿Algo que debamos saber?</label>
+                  
+                  <textarea id="comentarios" name="comentarios" class="form-control" rows="3" maxlength="200" title="Máximo 200 caracteres."></textarea>
+
+                  <div class="form-text">
+                    <span id="contador">0 de 200 caracteres</span>
+
+                  </div>
+
+                  <div class="invalid-feedback"></div>
+
+                </div>
+
+                <div class="mb-3">
+
+                  <div class="form-check">
+
+                    <input type="checkbox" id="condiciones" name="condiciones" value="si" class="form-check-input" required>
+                    
+                    <label for="condiciones" class="form-check-label"> Acepto las condiciones de las jornadas * </label>
+
+                  </div>
+
+                  <div class="invalid-feedback"></div>
+
+                </div>
+
+              </fieldset>
+
+              
+              <button type="submit" class="btn btn-primary">
+                <i class="bi bi-send"></i> Enviar inscripción
+              </button>
+
+              <button type="reset" class="btn btn-outline-secondary">
+                <i class="bi bi-eraser"></i> Borrar
+              </button>
 
             </form>
+
           </div>
+
         </section>
+
       </div>
 
-      <!-- TODO (ejercicio 6): una tarjeta «Resumen antes de enviar» con el botón #verResumen,
-                                el párrafo #avisoResumen y la lista #resumen. -->
+
+      <div class="col-12 col-lg-5">
+
+        <section class="card shadow-sm">
+
+          <div class="card-header">
+
+            <i class="bi bi-list-ul"></i> Resumen antes de enviar </div>
+
+          <div class="card-body">
+
+            <p class="small">Lo que el formulario enviaría ahora mismo, sacado con<code>new FormData(form)</code>.</p>
+
+            <button type="button" id="verResumen" class="btn btn-outline-primary btn-sm"><i class="bi bi-eye"></i> Ver resumen</button>
+
+            <p id="avisoResumen" class="small mt-3"></p>
+
+          <ul id="resumen" class="list-group"></ul>
+
+          </div>
+
+        </section>
+
+      </div>
 
     </div>
   </main>
 
   <footer class="bg-body-tertiary border-top py-3">
     <div class="container small text-body-secondary">
-      [Tu nombre y apellidos] · DWEC 26/27 · Tarea 8 · Las capturas, la reflexión y las fuentes están en el README.
+      Carlos Posadas Kalman · DWEC 26/27 · Tarea 8 · Las capturas, la reflexión y las fuentes están en el README.
     </div>
   </footer>
 

@@ -14,7 +14,36 @@ console.log("Ha llegado:", location.search);
 const parametros = new URLSearchParams(location.search);
 console.log("nombre =", parametros.get("nombre"));
 
-// TODO: escribe location.search en #consulta (o «(nada)» si está vacío).
-// TODO: recorre los parámetros con for (const [campo, valor] of parametros) y añade a #datos una fila <tr>
-//       por par: un <th> con el campo y un <td> con el valor (textContent: son datos de fuera, nada de innerHTML).
-// TODO: si no ha llegado ningún dato, muestra un aviso en la página.
+
+// Seleccionamos los elementos de la página
+
+const consulta = document.querySelector("#consulta");
+const datos = document.querySelector("#datos");
+
+// Mostramos la consulta de la URL
+
+consulta.textContent = location.search || "(nada)";
+
+// Recorremos los datos recibidos
+
+for (const [campo, valor] of parametros) {
+  const fila = document.createElement("tr");
+  const nombreCampo = document.createElement("th");
+  const valorCampo = document.createElement("td");
+
+  nombreCampo.textContent = campo;
+  valorCampo.textContent = valor;
+
+  fila.appendChild(nombreCampo);
+  fila.appendChild(valorCampo);
+  datos.appendChild(fila);
+
+  console.log(campo, valor);
+}
+
+// Avisamos si no hemos recibido datos 
+
+if (parametros.size === 0) {
+  consulta.textContent = "(nada). No se han recibido datos.";
+  console.log("No se han recibido datos");
+}
